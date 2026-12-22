@@ -19,3 +19,18 @@ button, .button {
   font: inherit;
   cursor: pointer;
 }
+
+button:disabled, .button:has(input:disabled) { opacity: .5; cursor: wait; }
+button:focus-visible, .button:focus-within { outline: 3px solid var(--text); outline-offset: 2px; }
+
+/* Скриваме стандартното поле за файл, но то остава достъпно с клавиатура */
+.button input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+
+[hidden] { display: none !important; }
+video, canvas { display: block; max-width: 100%; height: auto; border-radius: 8px; margin-bottom: 16px; }
+
+/* Резултати */
+.face { background: var(--card); border-radius: 8px; padding: 16px; margin-bottom: 12px; }
+.face h2 { font-size: 1.2rem; margin: 0 0 10px; }
+.row { display: grid; grid-template-columns: 9em 1fr 3.5em; gap: 8px; align-items: center; }
+.row meter { width: 100%; }
