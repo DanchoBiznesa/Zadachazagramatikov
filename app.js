@@ -20,3 +20,20 @@ function drawToCanvas(source, width, height) {
   canvas.getContext("2d").drawImage(source, 0, 0, canvas.width, canvas.height);
   canvas.hidden = false;
 }
+
+// Чертае номерирана рамка около всяко лице
+function drawBoxes(faces) {
+  const ctx = canvas.getContext("2d");
+  const size = Math.max(16, canvas.width / 35); // размер на номера
+  faces.forEach((face, i) => {
+    const { x, y, width, height } = face.detection.box;
+    ctx.strokeStyle = ctx.fillStyle = "#4b3fd1";
+    ctx.lineWidth = Math.max(2, canvas.width / 250);
+    ctx.strokeRect(x, y, width, height);
+    ctx.fillRect(x, y, size * 1.5, size * 1.4);
+    ctx.fillStyle = "#fff";
+    ctx.font = `bold ${size}px sans-serif`;
+    ctx.fillText(i + 1, x + size * 0.4, y + size * 1.05);
+  });
+}
+
