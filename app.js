@@ -76,3 +76,22 @@ async function analyze() {
   }
   setBusy(false);
 }
+
+
+// Качване на снимка
+fileInput.addEventListener("change", async () => {
+  const file = fileInput.files[0];
+  if (!file) return;
+  stopCamera(video);
+  snapButton.hidden = true;
+  cameraButton.textContent = "Включи камерата";
+  try {
+    const image = await faceapi.bufferToImage(file); // файл -> картинка
+    drawToCanvas(image, image.naturalWidth, image.naturalHeight);
+    await analyze();
+  } catch (error) {
+    console.error(error);
+    statusText.textContent = "Файлът не може да се отвори. Използвайте JPG или PNG.";
+  }
+  fileInput.value = ""; // за да може същата снимка да се избере отново
+});
