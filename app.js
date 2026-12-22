@@ -37,3 +37,21 @@ function drawBoxes(faces) {
   });
 }
 
+// Показва процентите за всяко лице, подредени от най-висок към най-нисък
+function showResults(faces) {
+  faces.forEach((face, i) => {
+    const sorted = Object.entries(EMOTIONS)
+      .map(([key, name]) => ({ name, value: face.expressions[key] }))
+      .sort((a, b) => b.value - a.value);
+
+    const rows = sorted.map(e => `
+      <div class="row">
+        <span>${e.name}</span>
+        <meter value="${e.value}" aria-label="${e.name}"></meter>
+        <span>${Math.round(e.value * 100)}%</span>
+      </div>`).join("");
+
+    results.insertAdjacentHTML("beforeend",
+      `<section class="face"><h2>Лице ${i + 1}: ${sorted[0].name}</h2>${rows}</section>`);
+  });
+}
