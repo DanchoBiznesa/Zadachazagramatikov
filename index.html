@@ -23,3 +23,21 @@
 
     <!-- Съобщения към потребителя -->
     <p id="status" role="status">Зареждане на моделите…</p>
+
+    <!-- Жив образ от камерата -->
+    <video id="video" autoplay muted playsinline hidden></video>
+    <!-- Тук се чертаят снимката и рамките около лицата -->
+    <canvas id="canvas" hidden></canvas>
+
+    <!-- Тук се добавят резултатите за всяко лице -->
+    <div id="results"></div>
+  </main>
+
+  <!-- Библиотеката за лицево разпознаване (фиксирана версия) -->
+  <script src="https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.15/dist/face-api.js"></script>
+  <!-- Нашите файлове; редът е важен -->
+  <script src="detector.js"></script>
+  <script src="camera.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
