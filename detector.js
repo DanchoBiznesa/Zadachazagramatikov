@@ -22,3 +22,13 @@ function loadModels() {
     faceapi.nets.faceExpressionNet.loadFromUri(MODEL_URL)  // оценява емоцията
   ]);
 }
+
+// Приема canvas и връща списък с намерените лица и емоциите им
+function detectEmotions(canvas) {
+  // minConfidence: колко сигурен трябва да е моделът, че това е лице (0 до 1)
+  const options = new faceapi.SsdMobilenetv1Options({ minConfidence: 0.4 });
+  return faceapi
+    .detectAllFaces(canvas, options)
+    .withFaceLandmarks()
+    .withFaceExpressions();
+}
