@@ -55,3 +55,24 @@ function showResults(faces) {
       `<section class="face"><h2>Лице ${i + 1}: ${sorted[0].name}</h2>${rows}</section>`);
   });
 }
+
+
+
+// Основната стъпка: анализира това, което е в canvas
+async function analyze() {
+  setBusy(true);
+  results.innerHTML = "";
+  statusText.textContent = "Анализиране…";
+  try {
+    const faces = await detectEmotions(canvas);
+    drawBoxes(faces);
+    showResults(faces);
+    statusText.textContent = faces.length
+      ? `Намерени лица: ${faces.length}`
+      : "Не е намерено лице. Опитайте с по-ясна и добре осветена снимка.";
+  } catch (error) {
+    console.error(error);
+    statusText.textContent = "Анализът не успя. Презаредете страницата и опитайте пак.";
+  }
+  setBusy(false);
+}
