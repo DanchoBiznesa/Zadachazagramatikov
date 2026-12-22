@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Разпознаване на емоции</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Какво казва това лице?</h1>
+    <p>Качете снимка или използвайте камера. Снимката се обработва само във вашия браузър.</p>
+
+    <!-- Контроли: неактивни са, докато моделите не се заредят -->
+    <div class="controls">
+      <label class="button">
+        Качи снимка
+        <input type="file" id="fileInput" accept="image/*" disabled>
+      </label>
+      <button id="cameraButton" disabled>Включи камерата</button>
+      <button id="snapButton" hidden>Снимай</button>
+    </div>
+
+    <!-- Съобщения към потребителя -->
+    <p id="status" role="status">Зареждане на моделите…</p>
