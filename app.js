@@ -95,3 +95,41 @@ fileInput.addEventListener("change", async () => {
   }
   fileInput.value = ""; // за да може същата снимка да се избере отново
 });
+
+// Включване и изключване на камерата
+cameraButton.addEventListener("click", async () => {
+  if (cameraStream) {
+    stopCamera(video);
+    snapButton.hidden = true;
+    cameraButton.textContent = "Включи камерата";
+    return;
+  }
+  try {
+    await startCamera(video);
+    snapButton.hidden = false;
+    cameraButton.textContent = "Изключи камерата";
+    statusText.textContent = "Натиснете „Снимай“.";
+  } catch (error) {
+    console.error(error);
+    stopCamera(video);
+    statusText.textContent = "Няма достъп до камера. Можете да качите снимка.";
+  }
+});
+
+// Взимане на кадър от камерата
+snapButton.addEventListener("click", () => {
+  if (!video.videoWidth) return; // камерата още не е готова
+  drawToCanvas(video, video.videoWidth, video.videoHeight);
+  analyze();
+});
+
+// Начало: зареждаме моделите и чак тогава отключваме бутоните
+loadModels()
+  .then(() => {
+    setBusy(false);
+    statusText.textContent = "Готово. Изберете снимка.";
+  })
+  .catch(error => {
+    console.error(error);
+    statusText.textContent = "Моделите не се заредиха. Проверете интернет връзката и презаредете.";
+  });
